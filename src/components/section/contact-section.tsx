@@ -1,47 +1,17 @@
-import Link from "next/link";
-import { FlickeringGrid } from "@/components/magicui/flickering-grid";
 import { DATA } from "@/data/resume";
+import { ArrowUpRight } from "lucide-react";
 
 export default function ContactSection() {
   return (
-    <div className="border rounded-xl p-10 relative">
-      <div className="absolute -top-4 border bg-primary z-10 rounded-xl px-4 py-1 left-1/2 -translate-x-1/2">
-        <span className="text-background text-sm font-medium">Contact</span>
+    <section id="contact" className="contact-block" data-reveal>
+      <h2 className="section-title">Get in touch</h2>
+      <a className="contact-email" href={`mailto:${DATA.contact.email}`}>{DATA.contact.email}<ArrowUpRight aria-hidden /></a>
+      <div className="project-links">
+        <a href={`tel:${DATA.contact.tel}`}>{DATA.contact.tel}</a>
+        {[DATA.contact.social.GitHub, DATA.contact.social.LinkedIn].map(item => (
+          <a className="text-link" href={item.url} key={item.name} target="_blank" rel="noreferrer">{item.name}<ArrowUpRight size={14} aria-hidden /></a>
+        ))}
       </div>
-      <div className="absolute inset-0 top-0 left-0 right-0 h-1/2 rounded-xl overflow-hidden">
-        <FlickeringGrid
-          className="h-full w-full"
-          squareSize={2}
-          gridGap={2}
-          style={{
-            maskImage: "linear-gradient(to bottom, black, transparent)",
-            WebkitMaskImage: "linear-gradient(to bottom, black, transparent)",
-          }}
-        />
-      </div>
-      <div className="relative flex flex-col items-center gap-4 text-center">
-        <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl">
-          Get in Touch
-        </h2>
-        <p className="mx-auto max-w-lg text-muted-foreground text-balance">
-          Want to chat? Email me at{" "}
-          <Link
-            href={`mailto:${DATA.contact.email}`}
-            className="text-blue-500 hover:underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 rounded-sm"
-          >
-            {DATA.contact.email}
-          </Link>{" "}
-          or call{" "}
-          <Link
-            href={`tel:${DATA.contact.tel}`}
-            className="text-blue-500 hover:underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 rounded-sm"
-          >
-            {DATA.contact.tel}
-          </Link>
-          . Based in {DATA.location} — open to freelance and full-stack work.
-        </p>
-      </div>
-    </div>
+    </section>
   );
 }
-

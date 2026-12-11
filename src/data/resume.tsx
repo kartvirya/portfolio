@@ -1,5 +1,5 @@
 import { Icons } from "@/components/icons";
-import { HomeIcon, NotebookIcon, TrophyIcon } from "lucide-react";
+import { HomeIcon, NotebookIcon, BriefcaseBusiness, PanelsTopLeft } from "lucide-react";
 import { ReactLight } from "@/components/ui/svgs/reactLight";
 import { NextjsIconDark } from "@/components/ui/svgs/nextjsIconDark";
 import { Typescript } from "@/components/ui/svgs/typescript";
@@ -12,10 +12,10 @@ export const DATA = {
   url: "https://bikashsharma.com",
   location: "Kathmandu, Nepal",
   locationLink: "https://www.google.com/maps/place/Kathmandu,+Nepal",
-  description:
-    "Full Stack UI/UX focused developer with a security-first mindset. Building products with SvelteKit, Django, and AI-assisted workflows.",
-  summary:
-    "Full Stack UI/UX focused developer with a security-first mindset, working with SvelteKit, Django, and modern web stacks. Experienced across the full product lifecycle, from designing scalable backend architecture and REST APIs to building performant, accessible frontend interfaces. Background in penetration testing and vulnerability assessment adds security awareness to development work. Delivered 7+ full-stack projects for international clients on Fiverr, and actively expand web security expertise through bug bounty research on HackerOne.",
+  role: "Full Stack Developer",
+  description: "Full Stack Developer in Kathmandu, Nepal. I build ticketing, commerce, and ordering systems with SvelteKit, Django, and React.",
+  summary: "I build the tools behind ticket sales, online shops, and restaurant orders. At Tickt / Outix, I work across the SvelteKit interface and Django APIs.",
+  cvUrl: "/Bikash-Sharma-CV.pdf",
   avatarUrl: "/me.webp",
   skills: [
     { name: "React", icon: ReactLight },
@@ -31,11 +31,11 @@ export const DATA = {
     { name: "Penetration Testing" },
     { name: "SEO / Digital Marketing" },
     { name: "Git / GitHub" },
-    { name: "AI-assisted Dev" },
   ],
   navbar: [
     { href: "/", icon: HomeIcon, label: "Home" },
-    { href: "/#achievements", icon: TrophyIcon, label: "Achievements" },
+    { href: "/#work", icon: BriefcaseBusiness, label: "Work" },
+    { href: "/#projects", icon: PanelsTopLeft, label: "Projects" },
     { href: "/blog", icon: NotebookIcon, label: "Blog" },
   ],
   contact: {
@@ -71,40 +71,28 @@ export const DATA = {
 
   work: [
     {
-      company: "Tickt",
+      company: "Tickt / Outix",
       href: "https://tickt.co",
       badges: [],
       location: "Remote",
       title: "Full Stack Developer",
       logoUrl: "/tickt.png",
-      start: "",
-      end: "Present",
-      description:
-        "Working as a full stack developer on Tickt, an event commerce platform covering tickets, registrations, memberships, products, experiences, accommodation, marketing, box office, and support.",
-    },
-    {
-      company: "Outix",
-      href: "https://outix.co",
-      badges: [],
-      location: "Remote",
-      title: "Fullstack Developer",
-      logoUrl: "/outix.webp",
       start: "Dec 2024",
       end: "Present",
       description:
-        "Working as a fullstack developer on the Outix event management platform using SvelteKit and Django. Building and maintaining dashboards, APIs, and responsive UI components focused on performance, accessibility, and cross-device compatibility.",
+        "Build SvelteKit dashboards and Django APIs for event organisers. My work connects ticketing, registrations, memberships, and box-office sales so event teams can manage them in one place.",
     },
     {
       company: "V7 OS",
       href: "https://v7os.ae",
       badges: [],
       location: "Remote",
-      title: "SEO Officer and Web Developer",
+      title: "SEO Officer & Web Developer (part-time)",
       logoUrl: "/v7os.webp",
       start: "2024",
       end: "Present",
       description:
-        "SEO Officer and Web Developer for V7 Omni Source (v7os.ae), a B2B industrial sourcing platform for UAE & MEA. Led SEO strategy, keyword research, and technical/on-page optimization while building and improving website features for performance and search visibility.",
+        "Maintain the industrial sourcing website for UAE and MEA buyers. I use keyword research to shape product pages and fix technical issues that affect search visibility.",
     },
     {
       company: "Bugv",
@@ -156,7 +144,7 @@ export const DATA = {
     {
       school: "Liverpool International College",
       href: "https://liverpool.edu.np",
-      degree: "+2 in Management | GPA: 3.4",
+      degree: "+2 in Management",
       logoUrl: "/liverpool.webp",
       start: "2018",
       end: "2020",
@@ -164,7 +152,7 @@ export const DATA = {
     {
       school: "The Insight Vision School, Kathmandu",
       href: "https://tivs.edu.np",
-      degree: "SEE | GPA: 3.55",
+      degree: "Secondary Education Examination",
       logoUrl: "/insight-vision.webp",
       start: "2018",
       end: "2018",
@@ -172,149 +160,81 @@ export const DATA = {
   ],
   projects: [
     {
-      title: "Digital QR Ordering System",
-      href: "https://github.com/kartvirya/digitalqrbackend",
-      dates: "Aug 2025 - May 2026",
-      active: true,
-      description:
-        "Full-stack QR-based food ordering system for restaurants and hotels — table/room QR menus, real-time order tracking, billing, staff management, and an analytics dashboard.",
-      technologies: [
-        "Django",
-        "React",
-        "TypeScript",
-        "PostgreSQL",
-        "REST APIs",
-      ],
+      title: "Tickt",
+      category: "Event commerce",
+      dates: "Ongoing",
+      href: "https://tickt.co",
+      description: "I build SvelteKit interfaces and Django APIs for the teams selling tickets, registering attendees, and running the box office.",
+      technologies: ["SvelteKit", "Django", "REST APIs"],
+      links: [{ type: "Visit Tickt", href: "https://tickt.co" }],
+      image: "/projects/tickt.webp",
+      alt: "Tickt's public event commerce website",
+    },
+    {
+      title: "Digital QR Ordering",
+      category: "Hospitality",
+      dates: "2025–2026",
+      href: "https://github.com/kartvirya/digitalqrfrontend",
+      description: "Guests scan a table or room code to order. The kitchen tracks each order through service, and staff issue an itemised bill.",
+      technologies: ["React", "Django", "PostgreSQL"],
       links: [
-        {
-          type: "Backend",
-          href: "https://github.com/kartvirya/digitalqrbackend",
-          icon: <Icons.github className="size-3" />,
-        },
-        {
-          type: "Frontend",
-          href: "https://github.com/kartvirya/digitalqrfrontend",
-          icon: <Icons.github className="size-3" />,
-        },
+        { type: "Frontend", href: "https://github.com/kartvirya/digitalqrfrontend" },
+        { type: "Backend", href: "https://github.com/kartvirya/digitalqrbackend" },
       ],
-      image: "",
-      video: "",
+      image: "/projects/digital-qr.webp",
+      alt: "Digital QR Ordering restaurant interface",
     },
     {
       title: "SB Vision E-commerce",
-      href: "https://github.com/kartvirya/aadipanchadhatu",
+      category: "Retail",
       dates: "2026",
-      active: true,
-      description:
-        "Production-oriented e-commerce platform with product catalog, cart, wishlist, NextAuth auth, admin analytics, eSewa payments, and logistics integration.",
-      technologies: [
-        "Next.js",
-        "TypeScript",
-        "PostgreSQL",
-        "Prisma",
-        "Tailwind CSS",
-      ],
-      links: [
-        {
-          type: "Source",
-          href: "https://github.com/kartvirya/aadipanchadhatu",
-          icon: <Icons.github className="size-3" />,
-        },
-      ],
-      image: "",
-      video: "",
+      href: "https://sbvision.com.np",
+      description: "A Nepalese electronics storefront that connects the product catalogue, eSewa checkout, and delivery tracking.",
+      technologies: ["Next.js", "TypeScript", "Prisma", "PostgreSQL"],
+      links: [{ type: "Visit store", href: "https://sbvision.com.np" }, { type: "Build notes", href: "/blog/nextjs-ecommerce-production" }],
+      image: "/projects/sb-vision.webp",
+      alt: "SB Vision's mobile phones and accessories storefront",
     },
     {
       title: "SB Vision IMS",
-      href: "https://sbvision-ims.vercel.app",
+      category: "Retail operations",
       dates: "2026",
-      active: true,
-      description:
-        "Sales and inventory management app for vendors, customers, billing, and stock tracking — built with Django and a Bootstrap/Ajax-driven UI.",
-      technologies: ["Django", "Python", "Bootstrap", "Ajax"],
+      href: "https://github.com/kartvirya/SbVisionIms",
+      description: "A back-office application for tracking stock, recording sales, billing customers, and managing vendor accounts.",
+      technologies: ["Django", "Python", "Bootstrap"],
       links: [
-        {
-          type: "Website",
-          href: "https://sbvision-ims.vercel.app",
-          icon: <Icons.globe className="size-3" />,
-        },
-        {
-          type: "Source",
-          href: "https://github.com/kartvirya/SbVisionIms",
-          icon: <Icons.github className="size-3" />,
-        },
+        { type: "Source code", href: "https://github.com/kartvirya/SbVisionIms" },
+        { type: "Public store", href: "https://sbvision.com.np" },
       ],
-      image: "",
-      video: "",
+      image: "/projects/ims.webp",
+      alt: "SB Vision inventory dashboard showing stock totals and demo inventory",
     },
     {
-      title: "EduConnect",
-      href: "https://github.com/kartvirya/studylink",
+      title: "EduConnect (StudyLink)",
+      category: "Education",
       dates: "2025",
-      active: true,
-      description:
-        "College management platform for student applications, college profiles, admin dashboards, email verification, and Google OAuth login.",
-      technologies: [
-        "React",
-        "TypeScript",
-        "Express",
-        "PostgreSQL",
-      ],
-      links: [
-        {
-          type: "Source",
-          href: "https://github.com/kartvirya/studylink",
-          icon: <Icons.github className="size-3" />,
-        },
-      ],
-      image: "",
-      video: "",
+      href: "https://github.com/kartvirya/studylink",
+      description: "Students can browse college profiles and submit applications. College staff can review them from a shared dashboard.",
+      technologies: ["React", "Express", "PostgreSQL"],
+      links: [{ type: "Source code", href: "https://github.com/kartvirya/studylink" }],
+      image: "/projects/educonnect.webp",
+      alt: "EduConnect college discovery interface",
     },
   ],
   achievements: [
     {
-      title: "HackerOne Bug Bounty Researcher",
+      title: "HackerOne security research",
       date: "2023 – Present",
-      description:
-        "Active bug bounty researcher with successful vulnerability reports on major platforms, including inDrive.",
-      href: "https://hackerone.com",
+      description: "Reported web application vulnerabilities through HackerOne, including accepted findings for inDrive.",
+      href: "/blog/hackerone-bug-bounty-journey",
+      linkLabel: "Read my research notes",
     },
     {
-      title: "7+ Freelance Full-Stack Projects Delivered",
+      title: "7+ freelance projects delivered",
       date: "2022 – Present",
-      description:
-        "Completed more than 7 full-stack web development projects for international clients on Fiverr — covering design, development, SEO, and digital marketing.",
-      href: "https://www.fiverr.com",
-    },
-    {
-      title: "Web Application Penetration Testing",
-      date: "2023 – 2024",
-      description:
-        "Conducted vulnerability assessments and penetration tests on web applications and REST APIs, documenting findings with OWASP and industry-standard frameworks.",
-    },
-    {
-      title: "SEO & Digital Marketing Campaigns",
-      date: "2022 – 2023",
-      description:
-        "Planned and ran digital marketing campaigns across social, search, and email — improving ROI and conversion rates through analytics-driven optimization.",
-    },
-    {
-      title: "SEE Academic Performance",
-      date: "2018",
-      description:
-        "Completed SEE at The Insight Vision School, Kathmandu with a GPA of 3.55.",
-    },
-    {
-      title: "+2 Management Academic Performance",
-      date: "2018 – 2020",
-      description:
-        "Completed +2 in Management at Liverpool International College with a GPA of 3.4.",
-    },
-    {
-      title: "AI-Assisted Development Workflow",
-      date: "2024 – Present",
-      description:
-        "Proficient with AI-assisted development tools (Cursor, Bolt.new, Lovable) to ship higher-quality full-stack products faster.",
+      description: "Delivered full-stack web projects for international clients on Fiverr, from initial design through launch.",
+      href: "https://www.fiverr.com/betechy",
+      linkLabel: "View my Fiverr profile",
     },
   ],
   hackathons: [] as ReadonlyArray<{

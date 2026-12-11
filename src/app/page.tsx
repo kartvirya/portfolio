@@ -1,17 +1,12 @@
-import BlurFade from "@/components/magicui/blur-fade";
-import BlurFadeText from "@/components/magicui/blur-fade-text";
 import { DATA } from "@/data/resume";
 import Image from "next/image";
 import Link from "next/link";
-import Markdown from "react-markdown";
+import { ArrowDown, ArrowUpRight, Download, MapPin, Film } from "lucide-react";
+import { PortfolioMotion } from "@/components/portfolio-motion";
 import AchievementsSection from "@/components/section/achievements-section";
-import ContactSection from "@/components/section/contact-section";
-import HackathonsSection from "@/components/section/hackathons-section";
 import ProjectsSection from "@/components/section/projects-section";
 import WorkSection from "@/components/section/work-section";
-import { ArrowUpRight } from "lucide-react";
-
-const BLUR_FADE_DELAY = 0.04;
+import ContactSection from "@/components/section/contact-section";
 
 export default function Page() {
   const jsonLdContent = JSON.stringify([
@@ -22,24 +17,15 @@ export default function Page() {
       url: DATA.url,
       image: `${DATA.url}${DATA.avatarUrl}`,
       jobTitle: "Full Stack Developer",
-      worksFor: [
-        {
-          "@type": "Organization",
-          name: "Outix",
-          url: "https://outix.co",
-        },
-        {
-          "@type": "Organization",
-          name: "V7 OS",
-          url: "https://v7os.ae",
-        },
-      ],
+      worksFor: DATA.work.filter(job => job.end === "Present").map(job => ({
+        "@type": "Organization", name: job.company, url: job.href,
+      })),
       address: {
         "@type": "PostalAddress",
         addressLocality: "Kathmandu",
         addressCountry: "NP",
       },
-      email: "mailto:bikashtail619@gmail.com",
+      email: DATA.contact.email,
       alumniOf: DATA.education.map((edu) => ({
         "@type": "CollegeOrUniversity",
         name: edu.school,
@@ -62,157 +48,60 @@ export default function Page() {
     .replace(/</g, "\\u003c");
 
   return (
-    <main className="min-h-dvh flex flex-col gap-14 relative">
+    <PortfolioMotion>
       <script
         type="application/ld+json"
         suppressHydrationWarning
         dangerouslySetInnerHTML={{ __html: jsonLdContent }}
       />
-      <section id="hero">
-        <div className="mx-auto w-full max-w-2xl space-y-8">
-          <div className="gap-2 gap-y-6 flex flex-col md:flex-row justify-between">
-            <div className="gap-2 flex flex-col order-2 md:order-1">
-              <BlurFadeText
-                delay={BLUR_FADE_DELAY}
-                className="text-3xl font-semibold tracking-tighter sm:text-4xl lg:text-5xl"
-                yOffset={8}
-                text={`Hi, I'm ${DATA.name.split(" ")[0]}`}
-              />
-              <BlurFadeText
-                className="text-muted-foreground max-w-[600px] md:text-lg lg:text-xl"
-                delay={BLUR_FADE_DELAY}
-                text={DATA.description}
-              />
-            </div>
-            <BlurFade delay={BLUR_FADE_DELAY} className="order-1 md:order-2">
-              <div className="relative size-24 md:size-32 overflow-hidden rounded-full border shadow-lg ring-4 ring-muted bg-muted">
-                <Image
-                  src={DATA.avatarUrl}
-                  alt={DATA.name}
-                  width={128}
-                  height={128}
-                  priority
-                  sizes="(max-width: 768px) 96px, 128px"
-                  className="object-cover size-full"
-                />
-              </div>
-            </BlurFade>
+      <header className="masthead">
+        <a className="signature" href="#hero" aria-label="Bikash Sharma, home">{DATA.initials}<span>.</span></a>
+        <nav aria-label="Portfolio links"><a href="#work">Experience</a><Link href="/blog">Blog</Link><a href="#contact">Contact <ArrowUpRight size={14} aria-hidden /></a></nav>
+      </header>
+      <section id="hero" className="intro">
+        <div className="intro-copy">
+          <p className="eyebrow role" data-intro>{DATA.role}</p>
+          <h1 data-intro>{DATA.name}</h1>
+          <p className="intro-summary" data-intro>{DATA.summary}</p>
+          <div className="actions" data-intro>
+            <a className="primary-action" href="#projects">View projects <ArrowDown size={16} aria-hidden /></a>
+            <a className="secondary-action" href={DATA.cvUrl} download><Download size={16} aria-hidden />Download CV</a>
           </div>
         </div>
+        <figure className="portrait" data-intro>
+          <Image src="/me.png" alt="Bikash Sharma" width={408} height={408} sizes="(max-width: 600px) 100px, 240px" priority />
+          <figcaption><MapPin size={14} aria-hidden />{DATA.location}</figcaption>
+        </figure>
       </section>
-      <section id="about">
-        <div className="flex min-h-0 flex-col gap-y-4">
-          <BlurFade delay={BLUR_FADE_DELAY * 3}>
-            <h2 className="text-xl font-bold">About</h2>
-          </BlurFade>
-          <BlurFade delay={BLUR_FADE_DELAY * 4}>
-            <div className="prose max-w-full text-pretty font-sans leading-relaxed text-muted-foreground dark:prose-invert">
-              <Markdown>
-                {DATA.summary}
-              </Markdown>
-            </div>
-          </BlurFade>
-        </div>
+      <ProjectsSection />
+      <section id="work" data-reveal>
+        <h2 className="section-title">Work experience</h2>
+        <WorkSection />
       </section>
-      <section id="work">
-        <div className="flex min-h-0 flex-col gap-y-6">
-          <BlurFade delay={BLUR_FADE_DELAY * 5}>
-            <h2 className="text-xl font-bold">Work Experience</h2>
-          </BlurFade>
-          <BlurFade delay={BLUR_FADE_DELAY * 6}>
-            <WorkSection />
-          </BlurFade>
-        </div>
-      </section>
-      <section id="education">
-        <div className="flex min-h-0 flex-col gap-y-6">
-          <BlurFade delay={BLUR_FADE_DELAY * 7}>
-            <h2 className="text-xl font-bold">Education</h2>
-          </BlurFade>
-          <div className="flex flex-col gap-8">
-            {DATA.education.map((education, index) => (
-              <BlurFade
-                key={education.school}
-                delay={BLUR_FADE_DELAY * 8 + index * 0.05}
-              >
-                <Link
-                  href={education.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-x-3 justify-between group"
-                >
-                  <div className="flex items-center gap-x-3 flex-1 min-w-0">
-                    {education.logoUrl ? (
-                      <Image
-                        src={education.logoUrl}
-                        alt=""
-                        width={40}
-                        height={40}
-                        className="size-8 md:size-10 p-1 border rounded-full shadow ring-2 ring-border overflow-hidden object-contain flex-none"
-                      />
-                    ) : (
-                      <div className="size-8 md:size-10 p-1 border rounded-full shadow ring-2 ring-border bg-muted flex-none" />
-                    )}
-                    <div className="flex-1 min-w-0 flex flex-col gap-0.5">
-                      <div className="font-semibold leading-none flex items-center gap-2">
-                        {education.school}
-                        <ArrowUpRight className="h-3.5 w-3.5 text-muted-foreground opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200" aria-hidden />
-                      </div>
-                      <div className="font-sans text-sm text-muted-foreground">
-                        {education.degree}
-                      </div>
-                    </div>
-                  </div>
-                  <div className="flex items-center gap-1 text-xs tabular-nums text-muted-foreground text-right flex-none">
-                    <span>
-                      {education.start} - {education.end}
-                    </span>
-                  </div>
-                </Link>
-              </BlurFade>
-            ))}
-          </div>
-        </div>
-      </section>
-      <section id="skills">
-        <div className="flex min-h-0 flex-col gap-y-4">
-          <BlurFade delay={BLUR_FADE_DELAY * 9}>
-            <h2 className="text-xl font-bold">Skills</h2>
-          </BlurFade>
-          <div className="flex flex-wrap gap-2">
-            {DATA.skills.map((skill, id) => (
-              <BlurFade key={skill.name} delay={BLUR_FADE_DELAY * 10 + id * 0.05}>
-                <div className="border bg-background border-border ring-2 ring-border/20 rounded-xl h-8 w-fit px-4 flex items-center gap-2">
-                  {"icon" in skill && skill.icon ? (
-                    <skill.icon className="size-4 rounded overflow-hidden object-contain" />
-                  ) : null}
-                  <span className="text-foreground text-sm font-medium">{skill.name}</span>
-                </div>
-              </BlurFade>
-            ))}
-          </div>
-        </div>
-      </section>
-      <section id="projects">
-        <BlurFade delay={BLUR_FADE_DELAY * 11}>
-          <ProjectsSection />
-        </BlurFade>
-      </section>
-      <BlurFade delay={BLUR_FADE_DELAY * 12}>
-        <AchievementsSection />
-      </BlurFade>
-      {DATA.hackathons.length > 0 && (
-        <section id="hackathons">
-          <BlurFade delay={BLUR_FADE_DELAY * 13}>
-            <HackathonsSection />
-          </BlurFade>
+      <AchievementsSection />
+      <div className="background-grid">
+        <section id="education" data-reveal>
+          <h2 className="section-title">Education</h2>
+          {DATA.education.map(edu => <div className="education-row" key={edu.school}>
+            <p className="eyebrow">{edu.start === edu.end ? edu.end : `${edu.start} – ${edu.end}`}</p>
+            <a className="text-link" href={edu.href} target="_blank" rel="noreferrer">{edu.school}<ArrowUpRight size={14} aria-hidden /></a>
+            <p>{edu.degree}</p>
+          </div>)}
         </section>
-      )}
-      <section id="contact">
-        <BlurFade delay={BLUR_FADE_DELAY * 16}>
-          <ContactSection />
-        </BlurFade>
+        <section id="skills" data-reveal>
+          <h2 className="section-title">Skills</h2>
+          <ul className="tech-list skill-list">{DATA.skills.map(skill => <li key={skill.name}>{skill.name}</li>)}</ul>
+        </section>
+      </div>
+      <section id="interests" className="interests" data-reveal>
+        <Film size={26} strokeWidth={1.5} aria-hidden />
+        <div>
+          <h2 className="section-title">Biking & video editing</h2>
+          <p>Motorbiking is my favourite reason to get away from a screen. Back at my desk, I turn ride footage into short edits for my TikTok channel, The Moto Guru.</p>
+          <a className="text-link" href={DATA.contact.social["Video Editing"].url} target="_blank" rel="noreferrer">Watch my edits on TikTok <ArrowUpRight size={16} aria-hidden /></a>
+        </div>
       </section>
-    </main>
+      <ContactSection />
+    </PortfolioMotion>
   );
 }

@@ -32,7 +32,7 @@ function LogoImage({ src, alt }: { src: string; alt: string }) {
 
 export default function WorkSection() {
   return (
-    <Accordion type="single" collapsible className="w-full grid gap-6">
+    <Accordion type="single" defaultValue={`${DATA.work[0].company}-${DATA.work[0].title}`} collapsible className="w-full grid gap-6">
       {DATA.work.map((work) => (
         <AccordionItem
           key={`${work.company}-${work.title}`}
