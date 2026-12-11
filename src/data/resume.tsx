@@ -54,6 +54,12 @@ export const DATA = {
         icon: Icons.linkedin,
         navbar: true,
       },
+      "Video Editing": {
+        name: "Video editing channel on TikTok",
+        url: "https://www.tiktok.com/@themoto.guru",
+        icon: Icons.tiktok,
+        navbar: true,
+      },
       email: {
         name: "Send Email",
         url: "mailto:bikashtail619@gmail.com",
@@ -64,6 +70,18 @@ export const DATA = {
   },
 
   work: [
+    {
+      company: "Tickt",
+      href: "https://tickt.co",
+      badges: [],
+      location: "Remote",
+      title: "Full Stack Developer",
+      logoUrl: "/tickt.png",
+      start: "",
+      end: "Present",
+      description:
+        "Working as a full stack developer on Tickt, an event commerce platform covering tickets, registrations, memberships, products, experiences, accommodation, marketing, box office, and support.",
+    },
     {
       company: "Outix",
       href: "https://outix.co",
